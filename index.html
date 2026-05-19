@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuralShield | Phishing Detector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>NeuralShield</span>
+        </div>
+        <div class="nav-links">
+            <a href="#scanner" class="active">Scanner</a>
+            <a href="#metrics">Model Metrics</a>
+        </div>
+    </nav>
+
+    <main>
+        <section id="scanner" class="container">
+            <div class="header-text">
+                <h1>AI-Powered Email Security</h1>
+                <p>Detect malicious phishing attempts in real-time using advanced machine learning algorithms.</p>
+            </div>
+
+            <div class="glass-card scanner-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-terminal"></i>
+                    <h2>Threat Analyzer</h2>
+                </div>
+                <div class="input-group">
+                    <label for="email-input">Input Email Content</label>
+                    <textarea id="email-input" placeholder="Paste the suspicious email text here..." rows="8"></textarea>
+                </div>
+                <button id="scan-btn" class="cyber-button">
+                    <span class="btn-content">
+                        <i class="fa-solid fa-radar"></i> Initialize Scan
+                    </span>
+                    <span class="btn-glitch"></span>
+                </button>
+
+                <div id="results-panel" class="results-panel hidden">
+                    <div class="result-header">Scan Complete</div>
+                    <div class="result-body">
+                        <div class="status-indicator">
+                            <div class="ring"></div>
+                            <i id="status-icon" class="fa-solid fa-check"></i>
+                        </div>
+                        <div class="result-details">
+                            <h3 id="prediction-text">Safe</h3>
+                            <p>Confidence Score: <span id="confidence-score">98.5%</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="metrics" class="container">
+            <div class="header-text">
+                <h2>Model Performance</h2>
+                <p>Live metrics from the underlying RandomForestClassifier.</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="glass-card stat-card">
+                    <div class="stat-title">Overall Accuracy</div>
+                    <div class="accuracy-circle">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path class="circle" id="accuracy-path"
+                                stroke-dasharray="0, 100"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <text x="18" y="20.35" class="percentage" id="accuracy-text">0%</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="glass-card matrix-card">
+                    <div class="stat-title">Confusion Matrix</div>
+                    <div class="matrix-container">
+                        <div class="matrix-labels top">Predicted Safe</div>
+                        <div class="matrix-labels top">Predicted Phishing</div>
+                        <div class="matrix-labels left">Actual Safe</div>
+                        <div class="matrix-cell" id="cm-00" title="True Negative (Safe identified as Safe)">0</div>
+                        <div class="matrix-cell" id="cm-01" title="False Positive (Safe identified as Phishing)">0</div>
+                        <div class="matrix-labels left">Actual Phishing</div>
+                        <div class="matrix-cell" id="cm-10" title="False Negative (Phishing identified as Safe)">0</div>
+                        <div class="matrix-cell" id="cm-11" title="True Positive (Phishing identified as Phishing)">0</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
